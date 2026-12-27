@@ -3,10 +3,10 @@
 A software I've made that's able to decompile .mfx (Clickteam Extension Files) back in their source code by also utilizing Ghidras SRE and Clickteams SDK.
 
 ## Prerequisites  
-[OpenJDK Runtime](https://adoptium.net/en-GB)  
+[JDK25 LTS (or higher)](https://adoptium.net/en-GB)  
 VS 2022 (Or above) with [Desktop development with C++](https://learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation?view=msvc-180) installed  
-[Java](https://www.java.com/en/download/manual.jsp)  
-[Ghidra](https://github.com/nationalsecurityagency/ghidra)
+[Java 8.513 (or higher)](https://www.java.com/en/download/manual.jsp)  
+[Ghidra 12.2 (or higher)](https://github.com/nationalsecurityagency/ghidra)
 
 ## Usage  
 Once you have done the prerequisites, download the zip from main and you'll find a folder with `build.bat` and all the source code.  
