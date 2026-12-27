@@ -4,7 +4,7 @@ A program that's able to decompile .mfx (Clickteam Extension Files) back in thei
 
 ## Prerequisites  
 [JDK25 LTS](https://adoptium.net/en-GB) (or higher)  
-Visual Studio 22 (Or above) with [Desktop development with C++](https://learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation?view=msvc-180) installed  
+Visual Studio 2022 (Or above) with [Desktop development with C++](https://learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation?view=msvc-180) installed  
 [Java 8.513](https://www.java.com/en/download/manual.jsp) (or higher)  
 [Ghidra 12.2](https://github.com/nationalsecurityagency/ghidra) (or higher)  
 
