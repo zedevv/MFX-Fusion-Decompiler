@@ -1,6 +1,6 @@
 <img width="792" height="227" alt="banner" src="https://github.com/user-attachments/assets/eb6d9233-480b-4fa9-9eb5-c57fd33fc065" />
   
-A software I've made that's able to decompile .mfx (Clickteam Extension Files) back in their source code by also utilizing Ghidras SRE and Clickteams SDK.
+A software that's able to decompile .mfx (Clickteam Extension Files) back in their source code by also utilizing Ghidras SRE framework.
 
 ## Prerequisites  
 [JDK25 LTS (or higher)](https://adoptium.net/en-GB)  
