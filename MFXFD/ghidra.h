@@ -64,7 +64,7 @@ inline void decompile(const fs::path& mfx, const fs::path& out) {
     if (!fs::exists(tool)) { std::cout << "analyzeHeadless.bat not found there.\n"; return; }
     std::ofstream(out / "MfxDecompile.java") << SCRIPT;
     fs::remove(c);
-    std::string cmd = q(tool) + " " + q(out) + " mfx -import " + q(mfx) + " -overwrite -deleteProject -scriptPath " + q(out) +
+    std::string cmd = q(tool) + " " + q(out) + " mfx -import " + q(mfx) + " -overwrite -deleteProject -log " + q(out / "ghidra.log") + " -scriptPath " + q(out) +
                       " -postScript MfxDecompile.java " + q(out / "functions.txt") + " " + q(c);
     std::system(("\"" + cmd + "\"").c_str());           // outer quotes are needed by cmd.exe
     std::cout << (fs::exists(c) ? "Decompiled to decompiled.c\n" : "Ghidra did not produce output; see above.\n");
