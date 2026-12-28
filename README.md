@@ -26,5 +26,5 @@ it should then ask you to point at Ghidras folder and start decompiling (If you 
 After it has decompiled the file, it should appear in a subfolder inside `MFXFD/Dumps`, Congrats you've decompiled a CTF extension.  
 (This does not dump the fusion side of stuff like Icons and whatnot)
   
-***NOT APPROVED BY CLICKTEAM***
+***NOT APPROVED BY CLICKTEAM***  
 <sup> Also heavily inspired by NebulaFD, if you haven't noticed ;) </sup>
