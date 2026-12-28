@@ -22,7 +22,7 @@ then type in `build.bat` and it should build the application named `MFXFD`
 
 ## Using the program  
 After building it, open the application and point at the folder with the .mfx inside (also type in the file name after and the .mfx extension).  
-it should then ask you to point at Ghidras folder and start decompiling (If you do not have JDK25 LTS runtime and Java installed, it will not run).  
+it should then ask you to point at Ghidras folder (optional) and start decompiling (If you do not have JDK25 LTS runtime and Java installed, it will not run).  
 After it has decompiled the file, it should appear in a subfolder inside `MFXFD/Dumps`, Congrats you've decompiled a CTF extension.  
 (This does not dump the fusion side of stuff like Icons and whatnot)
   
