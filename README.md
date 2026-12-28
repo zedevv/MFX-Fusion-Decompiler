@@ -1,4 +1,6 @@
-<img width="792" height="227" alt="banner" src="https://github.com/user-attachments/assets/eb6d9233-480b-4fa9-9eb5-c57fd33fc065" />
+<picture>
+  <img width="792" height="227" alt="fallback" src="https://github.com/user-attachments/assets/daf9e06e-5906-49c9-af34-bfe2f94cf083" />
+</picture>
   
 A program that's able to decompile .mfx (Clickteam Extension Files) back in their source code by also utilizing Ghidras SRE framework.
 
@@ -10,17 +12,19 @@ Visual Studio 2022 (Or above) with [Desktop development with C++](https://learn.
 
 ## Usage  
 Once you have done the prerequisites, download the zip from main and you'll find a folder with `build.bat` and all the source code.  
-Then open X64 Native Tools Command Prompt for VS and then do the command `cd C:\Users\%USERNAME%\Downloads\MFX-Constructor` pointing at the MFX-Constructor folder.  
-<img width="865" height="189" alt="image" src="https://github.com/user-attachments/assets/84624b2a-5973-4fc3-a529-233d004b23e8" />  
+Then open X64 Native Tools Command Prompt for VS and then do the command `cd C:\Users\%USERNAME%\Downloads\MFXFD` pointing at the MFXFD folder.  
+<img width="744" height="194" alt="image" src="https://github.com/user-attachments/assets/51eecf9b-4df8-41ce-9dfd-cfe75b4e5d8f" />  
 
-then type in `build.bat` and it should build the application named `MFX-Constructor`  
-<img width="403" height="70" alt="image" src="https://github.com/user-attachments/assets/cfb0829d-e022-4703-94ac-d86237e86e09" />
+then type in `build.bat` and it should build the application named `MFXFD`  
+<img width="306" height="47" alt="image" src="https://github.com/user-attachments/assets/e9f9f07a-3cd5-4593-9fad-54f8436b509e" />  
+<img width="674" height="333" alt="image" src="https://github.com/user-attachments/assets/bc55af99-5402-4303-b0e2-985aa40faf8b" />  
 
-<img width="632" height="202" alt="image" src="https://github.com/user-attachments/assets/eaf0d182-7003-4856-af10-6bda46b4d0ec" />  
 
 ## Using the program  
 After building it, open the application and point at the folder with the .mfx inside (also type in the file name after and the .mfx extension).  
 it should then ask you to point at Ghidras folder and start decompiling (If you do not have JDK25 LTS runtime and Java installed, it will not run).  
-After it has decompiled the file, it should appear in a subfolder inside `MFX-Constructor/Dumps`, Congrats you've decompiled a CTF extension.
+After it has decompiled the file, it should appear in a subfolder inside `MFXFD/Dumps`, Congrats you've decompiled a CTF extension.  
+(This does not dump the fusion side of stuff like Icons and whatnot)
   
 ***NOT APPROVED BY CLICKTEAM***
+<sup> Also heavily inspired by NebulaFD, if you haven't noticed ;) </sup>
