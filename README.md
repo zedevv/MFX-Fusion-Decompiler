@@ -27,4 +27,5 @@ After it has decompiled the file, it should appear in a subfolder inside `MFXFD/
 (This does not dump the fusion side of stuff like Icons and whatnot)
   
 ***NOT APPROVED BY CLICKTEAM***  
+  
 <sup> Also heavily inspired by NebulaFD, if you haven't noticed ;) </sup>
