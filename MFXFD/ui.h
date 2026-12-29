@@ -18,9 +18,10 @@ R"(| |  | | |  _|    /  \  |  _|   | |_| |)",
 R"(|_|  |_| |_|     /_/\_\ |_|     |____/ )",
 };
 
-#define BRIGHT rgb(140, 235, 94)
-#define GREEN  rgb(81, 218, 13)
-#define GREY   rgb(130, 140, 130)
+#define PINK   rgb(240, 3, 127)
+#define CYAN   rgb(5, 157, 197)
+#define YELLOW rgb(255, 250, 2)
+#define GREY   rgb(140, 140, 140)
 
 inline int consoleWidth() {
 #ifdef _WIN32
@@ -35,12 +36,15 @@ inline int consoleWidth() {
 inline void banner() {
     int width = consoleWidth(), pad = std::max(0, (width - (int)std::strlen(TITLE[0])) / 2);
     std::cout << "\x1b[K\n";
-    for (int i = 0; i < 5; i++)
-        std::cout << rgb(81 + 22 * i, 218 + 8 * i, 13 + 32 * i) << std::string(pad, ' ') << TITLE[i] << "\x1b[K\n";
-    std::cout << GREEN << std::string(std::max(1, width - 1), '_') << "\x1b[K\n\x1b[K\n";
+    for (int i = 0; i < 5; i++) {
+        std::string row = TITLE[i];
+        std::cout << std::string(pad, ' ') << PINK << row.substr(0, 24) << CYAN << row.substr(24, 8)
+                  << YELLOW << row.substr(32) << "\x1b[K\n";
+    }
+    std::cout << CYAN << std::string(std::max(1, width - 1), '_') << "\x1b[K\n\x1b[K\n";
 }
 
-inline void screen() { std::cout << "\x1b[2J\x1b[H"; banner(); std::cout << BRIGHT; }
+inline void screen() { std::cout << "\x1b[2J\x1b[H"; banner(); std::cout << CYAN; }
 
 enum Key { UP, DOWN, SPACE, ENTER, ESC, OTHER };
 
@@ -72,16 +76,16 @@ inline std::vector<int> menu(const std::string& head, const std::vector<std::str
     for (;;) {
         std::cout << "\x1b[H";
         banner();
-        std::cout << BRIGHT << head << "\x1b[K\n\x1b[K\n";
+        std::cout << CYAN << head << "\x1b[K\n\x1b[K\n";
         for (int i = 0; i < n; i++) {
-            std::cout << (i == at ? GREEN + "> " : GREY + "  ");
+            std::cout << (i == at ? YELLOW + "> " : GREY + "  ");
             if (boxes) std::cout << (on[i] ? "[x] " : "[ ] ");
             std::cout << items[i] << "\x1b[K\n";
         }
         std::cout << GREY << "\x1b[K\n";
-        if (boxes) std::cout << "(Press " << BRIGHT << "<space>" << GREY << " to select a task, " << BRIGHT << "<enter>"
+        if (boxes) std::cout << "(Press " << PINK << "<space>" << GREY << " to select a task, " << PINK << "<enter>"
                              << GREY << " to execute, <esc> to go back)\n(Quit will always execute last.)";
-        else std::cout << "(Press " << BRIGHT << "<enter>" << GREY << " to choose, <esc> to quit)";
+        else std::cout << "(Press " << PINK << "<enter>" << GREY << " to choose, <esc> to quit)";
         std::cout << "\x1b[0m\x1b[J";
         Key k = readKey();
         if (k == UP) at = (at + n - 1) % n;
