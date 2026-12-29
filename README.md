@@ -25,8 +25,7 @@ Then open X64 Native Tools Command Prompt for VS and then do the command `cd C:\
 
 then type in `build.bat` and it should build the application named `MFXFD`  
 <img width="306" height="47" alt="image" src="https://github.com/user-attachments/assets/e9f9f07a-3cd5-4593-9fad-54f8436b509e" />  
-<img width="658" height="297" alt="image" src="https://github.com/user-attachments/assets/1cca1942-4190-4e73-811a-d48607c18d06" />  
-
+<img width="640" height="274" alt="image" src="https://github.com/user-attachments/assets/00e7b31f-a4b1-4b88-9faa-b0e441e6ed2c" />  
 ## Using the program  
 After building it, open the application and point at the folder with the .mfx inside (also type in the file name after and the .mfx extension).  
 it should then ask you to point at Ghidras folder (optional) and start decompiling (If you do not have JDK25 LTS, it will not run).  
@@ -35,12 +34,12 @@ After it has decompiled the file, it should appear in a subfolder inside `MFXFD/
 
 ## Building a .mfx using it  
 Once you've built MFXFD and opened the program (and decompiled something/gotten the source of a CTF extension), Navigate to Source Folder and input the filepath where a .vcxproj file lies.  
-<img width="181" height="99" alt="image" src="https://github.com/user-attachments/assets/27054cca-398c-4848-93d7-b8d1d63b59e6" />  
+<img width="423" height="159" alt="image" src="https://github.com/user-attachments/assets/4e877019-dac4-426a-b510-9093913bd104" />  
   
-<img width="497" height="63" alt="image" src="https://github.com/user-attachments/assets/56854185-a616-45a4-81d7-8d6f7cd7d2d1" />  
+<img width="927" height="55" alt="image" src="https://github.com/user-attachments/assets/5dfe3c01-46dc-426b-a7ce-b7f6fb183cdc" />  
 
 Then select MFX Builder and press Enter, this should start the process of it being compiled into a .mfx file.  
-<img width="149" height="52" alt="image" src="https://github.com/user-attachments/assets/6ea64c13-9a2f-4123-8799-9062e8d31c1c" />  
+<img width="151" height="60" alt="image" src="https://github.com/user-attachments/assets/53797845-d682-4363-a6af-688ecbc35f5f" />  
 Once its done compiling, a `Release` folder should pop up inside `Dumps`, where your newly build .mfx is. (This is only recommended for recompiling extensions, if you want to build your own, use Clickteams SDK)
 
 ## Miscellaneous
