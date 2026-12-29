@@ -42,6 +42,9 @@ Once you've built MFXFD and opened the program (and decompiled something/gotten 
 Then select MFX Builder and press Enter, this should start the process of it being compiled into a .mfx file.  
 <img width="149" height="52" alt="image" src="https://github.com/user-attachments/assets/6ea64c13-9a2f-4123-8799-9062e8d31c1c" />  
 Once its done compiling, a `Release` folder should pop up inside `Dumps`, where your newly build .mfx is. (This is only recommended for recompiling extensions, if you want to build your own, use Clickteams SDK)
+
+## Miscellaneous
+It can't get the original source code back, because some of it is lost when a `.mfx` is built. `recover.py` rebuilds a project skeleton from what's left, which you can recompile but the functions that did the work are completely empty. The Ghidra decompiler option produces pseudocode to help you fill them in by yourself.  
   
 ***NOT APPROVED BY CLICKTEAM***  
   
