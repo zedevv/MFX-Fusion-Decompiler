@@ -15,7 +15,7 @@ Visual Studio 2022 (Or newer) with [Desktop development with C++](https://learn.
 
 - **And to recover project files and more**  
 [Python 3.8](https://www.python.org/downloads/release/python-3153/?googsrc=ai-uk) (Or newer)  
-+ `py -3 -m pip install unicorn pefile capstone` to recover the project files and etc using `recover.py`  
+`py -3 -m pip install unicorn pefile capstone` to recover the project files and etc using `recover.py`  
 <sup> (Optional but recommended) </sup>
 
 ## Usage  
