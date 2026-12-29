@@ -18,7 +18,7 @@ struct Sec { uint32_t va, off, raw; bool exec; };
 struct Mfx {
     std::vector<uint8_t> d; std::vector<Sec> secs; std::vector<Res> res;
     std::map<int, std::string> str; std::map<std::string, uint32_t> rva; uint32_t base = 0; std::vector<std::string> exports;
-    std::vector<std::vector<Ace>> tables;   // conditions, actions, expressions
+    std::vector<std::vector<Ace>> tables; // conditions, actions, expressions
 
     uint32_t u16(size_t o) const { return o + 2 <= d.size() ? d[o] | d[o + 1] << 8 : 0; }
     uint32_t u32(size_t o) const { return u16(o) | u16(o + 2) << 16; }
@@ -49,7 +49,7 @@ struct Mfx {
         d.assign(std::istreambuf_iterator<char>(f), {});
         if (d.size() < 0x200 || d[0] != 'M' || d[1] != 'Z') return false;
         size_t p = u32(0x3c), o = p + 24;
-        if (u16(o) != 0x10b) return false;               // 32-bit DLLs only
+        if (u16(o) != 0x10b) return false; // 32-bit DLLs only
         for (uint32_t i = 0; i < u16(p + 6); i++) {
             size_t h = o + u16(p + 20) + 40 * i;
             secs.push_back({u32(h + 12), u32(h + 20), u32(h + 16), (u32(h + 36) & 0x20000000) != 0});
@@ -65,7 +65,7 @@ struct Mfx {
             }
         }
         if (u32(o + 112)) { size_t r = off(u32(o + 112)); walk(r, r, 0, 0, 0); }
-        for (auto& r : res) if (r.type == 6) {           // string tables
+        for (auto& r : res) if (r.type == 6) {  // string tables
             size_t q = r.off;
             for (int i = 0; i < 16; i++) {
                 uint32_t n = u16(q); q += 2; std::string s;

@@ -1,4 +1,3 @@
-// Title screen, keys and menus.
 #pragma once
 #include <algorithm>
 #include <cstring>
@@ -36,7 +35,7 @@ inline int consoleWidth() {
 inline void banner() {
     int width = consoleWidth(), pad = std::max(0, (width - (int)std::strlen(TITLE[0])) / 2);
     std::cout << "\x1b[K\n";
-    for (int i = 0; i < 5; i++)                 // darker green at the top, lighter at the bottom
+    for (int i = 0; i < 5; i++)
         std::cout << rgb(81 + 22 * i, 218 + 8 * i, 13 + 32 * i) << std::string(pad, ' ') << TITLE[i] << "\x1b[K\n";
     std::cout << GREEN << std::string(std::max(1, width - 1), '_') << "\x1b[K\n\x1b[K\n";
 }
@@ -56,7 +55,7 @@ inline Key readKey() {
     tcsetattr(0, TCSANOW, &raw);
     unsigned char c = 0, seq[2] = {};
     if (read(0, &c, 1) != 1) c = 27;
-    if (c == 27) {                              // arrow keys arrive as ESC [ A / B
+    if (c == 27) {
         raw.c_cc[VMIN] = 0; raw.c_cc[VTIME] = 1; tcsetattr(0, TCSANOW, &raw);
         if (read(0, seq, 1) == 1 && read(0, seq + 1, 1) == 1) c = 0;
     }
@@ -66,8 +65,6 @@ inline Key readKey() {
     return c == ' ' ? SPACE : c == '\r' || c == '\n' ? ENTER : c == 27 || c == 3 ? ESC : OTHER;
 }
 
-// Arrow-key menu. With boxes, <space> ticks tasks and item 0 (Quit) always runs last.
-// Returns the chosen indexes, or nothing on <esc>.
 inline std::vector<int> menu(const std::string& head, const std::vector<std::string>& items, bool boxes) {
     std::vector<bool> on(items.size());
     int n = (int)items.size(), at = boxes ? 1 : 0;
@@ -96,6 +93,6 @@ inline std::vector<int> menu(const std::string& head, const std::vector<std::str
     std::vector<int> chosen;
     for (int i = 1; i < n; i++) if (on[i]) chosen.push_back(i);
     if (on[0]) chosen.push_back(0);
-    if (chosen.empty()) chosen.push_back(at);   // nothing ticked: run the highlighted one
+    if (chosen.empty()) chosen.push_back(at);
     return chosen;
 }

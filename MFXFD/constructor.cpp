@@ -23,7 +23,7 @@ static void dump(const Mfx& m, const fs::path& in, const fs::path& out, const fs
         bool bmp = r.type == 2 && r.size > 40;
         std::ofstream f(out / "resources" / (std::to_string(r.type) + "_" + std::to_string(r.id) +
                         (bmp ? ".bmp" : ".bin")), std::ios::binary);
-        if (bmp) {                              // add the file header resources omit
+        if (bmp) {  // add the file header resources omit
             uint32_t hdr = m.u32(r.off), bits = m.u16(r.off + 14), used = m.u32(r.off + 32);
             if (!used && bits <= 8) used = 1u << bits;
             f << "BM"; le(f, r.size + 14, 4); le(f, 0, 4); le(f, 14 + hdr + used * 4, 4);
@@ -50,13 +50,36 @@ static void dump(const Mfx& m, const fs::path& in, const fs::path& out, const fs
         }
         std::cout << KIND[k] << "s: " << count << "\n";
     }
+    if (jumps[0].empty() && jumps[1].empty() && jumps[2].empty() && m.rva.count("GetRunObjectInfos"))
+        std::cout << "No tables stored in the file (they are built when it loads): run MFX Recover.\n";
     writeFunctions(m, out);
     fs::path known = exeDir / "known" / in.stem();
-    if (fs::exists(known)) {                    // hand-written ports shipped with the tool
+    if (fs::exists(known)) {  // hand-written ports shipped with the tool
         fs::copy(known, out / "known", fs::copy_options::recursive | fs::copy_options::overwrite_existing);
         std::cout << "Added the existing port in the known folder.\n";
     }
     std::cout << "Saved to " << fs::absolute(out).string() << "\n";
+}
+
+// Runs recover.py, which loads the extension in an emulator and writes the project.
+static void recover(const fs::path& in, const fs::path& out, const fs::path& exeDir) {
+    fs::path script = exeDir / "recover.py";
+    if (!fs::exists(script)) { std::cout << "recover.py is not next to the exe.\n"; return; }
+#ifdef _WIN32
+    std::string python = std::system("py -3 -c \"\" >nul 2>&1") == 0 ? "py -3" : "python";
+#else
+    std::string python = "python3";
+#endif
+    fs::create_directories(out);
+    std::error_code ec;
+    fs::remove(out / "names.txt", ec);
+    std::string cmd = python + " " + q(script) + " " + q(fs::absolute(in)) + " " + q(fs::absolute(out));
+#ifdef _WIN32
+    cmd = "\"" + cmd + "\""; // outer quotes are needed by cmd.exe
+#endif
+    std::cout << std::flush;
+    if (std::system(cmd.c_str()) != 0)
+        std::cout << "Recover needs Python 3 and: pip install unicorn pefile capstone\n";
 }
 
 int main(int argc, char** argv) {
@@ -65,7 +88,7 @@ int main(int argc, char** argv) {
     std::string dropped = argc > 1 ? argv[1] : "";  // a file or folder dragged onto the exe
     for (;;) {
         fs::path in = dropped;
-        int reader = 0;                             // Auto-Detect, MFX, Source Folder
+        int reader = 0;  // Auto-Detect, MFX, Source Folder
         dropped.clear();
         if (in.empty()) {
             auto choice = menu("Select a file-reader.", {"Auto-Detect", "MFX", "Source Folder"}, false);
@@ -89,10 +112,11 @@ int main(int argc, char** argv) {
         std::chrono::duration<double> took = std::chrono::steady_clock::now() - start;
         std::string head = "Reading finished in " + std::to_string(took.count()) + " seconds\x1b[K\nSelect a task.";
         std::vector<std::string> tasks = folder ? std::vector<std::string>{"Quit", "MFX Builder"}
-                                                : std::vector<std::string>{"Quit", "MFX Dumper", "Ghidra Decompiler"};
+                                                : std::vector<std::string>{"Quit", "MFX Dumper", "MFX Recover (names + project)",
+                                                                           "Ghidra Decompiler"};
         for (;;) {
             auto chosen = menu(head, tasks, true);
-            if (chosen.empty()) break;              // back to the file-readers
+            if (chosen.empty()) break;  // back to the file-readers
             screen();
             for (int t : chosen) {
                 if (t == 0) { std::cout << "\x1b[0m"; return 0; }
@@ -100,7 +124,14 @@ int main(int argc, char** argv) {
                     fs::path out = fs::path("Dumps") / in.stem();
                     if (folder) buildFolder(in);
                     else if (t == 1) { fs::create_directories(out / "resources"); dump(m, in, out, exeDir); }
-                    else { fs::create_directories(out); writeFunctions(m, out); decompile(fs::absolute(in), fs::absolute(out)); }
+                    else if (t == 2) recover(in, out, exeDir);
+                    else {
+                        fs::create_directories(out);
+                        if (fs::exists(out / "names.txt"))  // recovered names are better than the plain ones
+                            fs::copy_file(out / "names.txt", out / "functions.txt", fs::copy_options::overwrite_existing);
+                        else writeFunctions(m, out);
+                        decompile(fs::absolute(in), fs::absolute(out));
+                    }
                 } catch (const std::exception& e) { std::cout << "Failed: " << e.what() << "\n"; }
                 std::cout << "\n";
             }

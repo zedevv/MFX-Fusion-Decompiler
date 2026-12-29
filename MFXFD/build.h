@@ -1,4 +1,3 @@
-// Builds a source folder (with its Clickteam SDK files) into a 32-bit .mfx.
 #pragma once
 #include <algorithm>
 #include <cstdio>
