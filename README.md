@@ -9,6 +9,8 @@ A program that's able to decompile .mfx (Clickteam Extension Files) back in thei
 Visual Studio 2022 (Or above) with [Desktop development with C++](https://learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation?view=msvc-180) installed  
 [Java 8.513](https://www.java.com/en/download/manual.jsp) (or higher)  
 [Ghidra 12.2](https://github.com/nationalsecurityagency/ghidra) (or higher)  
+[Python 3.15.3](https://www.python.org/downloads/release/python-3153/?googsrc=ai-uk) (or higher)  
+And capstone: `pip install unicorn pefile capstone` to use recover the project files and etc using `recover.py`
 
 ## Usage  
 Once you have done the prerequisites, download the zip from main and you'll find a folder with `build.bat` and all the source code.  
