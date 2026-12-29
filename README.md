@@ -1,5 +1,5 @@
 <picture>
-  <img width="792" height="227" alt="fallback" src="https://github.com/user-attachments/assets/daf9e06e-5906-49c9-af34-bfe2f94cf083" />
+  <img width="792" height="227" alt="fallback" src="https://github.com/user-attachments/assets/13b98ba9-93ab-45b8-87c2-a459f89c5c40" />
 </picture>
   
 A program that decompiles .mfx files (Clickteam Extensions) into a rebuilt C++ project and pseudocode, using Unicorn, Capstone and Ghidra's SRE framework.
